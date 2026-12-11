@@ -210,6 +210,28 @@ body {
   border-color: var(--color-border-strong);
 }
 
+.btn-action-update {
+  background-color: rgba(16, 185, 129, 0.14);
+  color: var(--color-success);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.btn-action-update:hover {
+  background-color: rgba(16, 185, 129, 0.24);
+  border-color: var(--color-success);
+  transform: translateY(-1px);
+}
+
+.btn-action-update:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+.btn-action-update[hidden] {
+  display: none;
+}
+
 /* ==========================================================================
    MAIN CONTAINER & SEARCH / FILTERS
    ========================================================================== */

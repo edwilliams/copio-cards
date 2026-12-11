@@ -53,13 +53,23 @@
               <span>The Private Loyalty &amp; Pocket Wallet</span>
               <span>•</span>
               <span class="status-indicator">
-                <span class="status-dot"></span> 100% Offline
+                <span class="status-dot"></span> 100% Offline · v9
               </span>
             </div>
           </div>
         </a>
 
         <div class="header-actions">
+          <button
+            class="btn-action btn-action-update"
+            id="btn-sw-update"
+            title="A newer offline version is ready — click to update"
+            hidden
+          >
+            <span aria-hidden="true">↻</span>
+            <span>Update</span>
+          </button>
+
           <button
             class="btn-action btn-action-secondary"
             id="btn-theme-toggle"
@@ -263,21 +273,13 @@
     <script type="module" src="vendor/copio.0.1.2.js"></script>
     <script type="module" src="js/copio-cards-app.js"></script>
 
-    <!-- Offline Service Worker -->
+    <!-- Offline Service Worker (Cache-Only + Passive Update) -->
     <script type="module">
-      const isDev = window.location.hostname === 'localhost';
-      if (!isDev && 'serviceWorker' in navigator) {
-        const hadController = !!navigator.serviceWorker.controller;
-        let refreshing = false;
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (!hadController || refreshing) return;
-          refreshing = true;
-          window.location.reload();
-        });
-        navigator.serviceWorker.register('sw.js').catch((err) => {
-          console.warn('[SW] Registration failed:', err);
-        });
-      }
+      import { initServiceWorkerUpdate } from './js/sw-update.js';
+
+      initServiceWorkerUpdate({
+        buttonEl: document.getElementById('btn-sw-update'),
+      });
     </script>
   </body>
 </html>
